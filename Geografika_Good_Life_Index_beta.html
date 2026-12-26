@@ -60,22 +60,19 @@ tbody tr.selected{background:#eff0ff}
 .country{font-weight:700}
 .value{font:12px "DM Mono",monospace}
 .table-foot{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px;padding-top:12px}
-.method{display:grid;grid-template-columns:1.15fr .85fr;gap:24px}
+.method{display:block}
 .formula{background:#f7f6fc;border:1px solid var(--line);border-radius:14px;padding:18px;font:13px/1.9 "DM Mono",monospace;overflow-wrap:anywhere}
-.weights{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.weight{padding:10px 12px;border-radius:10px;background:#f8f7fc;display:flex;justify-content:space-between;font-size:12px}
-.weight strong{font:12px "DM Mono",monospace}
 footer{padding:10px 0 34px;color:var(--muted);font-size:12px;text-align:center}
-@media(max-width:780px){.layout,.method{grid-template-columns:1fr}.section{padding:19px}.topline{margin-bottom:30px}.metrics{grid-template-columns:1fr 1fr}}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.section{padding:19px}.topline{margin-bottom:30px}.metrics{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){.shell{width:min(100% - 22px,1120px)}.profile-top{align-items:flex-start;flex-direction:column}.metrics{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
 <header class="shell">
-  <div class="topline"><div class="brand">Geograθika</div><a class="home" href="geographika_lab.html">← Geograθika lab</a></div>
+  <div class="topline"><div class="brand">Geograθika</div><a class="home" href="index.html">← Geograθika homepage</a></div>
   <div class="eyebrow">Geographika Lab · Experimental index β</div>
   <h1>Good life, <span class="beta">measured.</span></h1>
-  <p class="intro">The Geograθika Good Life Index β combines governance, healthcare, infrastructure, education, wealth, safety and air quality into one experimental measure of quality of life. Playing with the proportions, finding realiable data and adding these indexes together is tricky, that is why this index remains a beta project.</p>
+  <p class="intro">The Geograθika Good Life Index β combines governance, healthcare, infrastructure, education, wealth, safety and air quality into one experimental measure of quality of life.</p>
 </header>
 <main class="shell">
   <section class="section">
@@ -109,8 +106,10 @@ footer{padding:10px 0 34px;color:var(--muted);font-size:12px;text-align:center}
   <section class="section">
     <div class="section-head"><div><h2>Methodology</h2><p class="sub">Seven indicators, combined using a weighted quadratic mean.</p></div></div>
     <div class="method">
-      <div><div class="formula">GGLI β = √[(0.231 Governance² + 0.115 Healthcare² + 0.231 Infrastructure² + 0.125 Education² + 0.125 Wealth² + 0.125 Safety² + 0.048 Air quality²)</div>
-      <p class="sub">The overall ranking displays the QoL scores supplied in the CSV. Indicator values are used directly as the radial distances in the country profile.</p></div>
+      <div class="formula">
+        <p><strong>GGLI β</strong> is calculated using a weighted quadratic mean of seven indicators: governance, healthcare, infrastructure, education, wealth, safety and air quality.</p>
+        <p>The overall ranking displays the QoL scores supplied in the CSV. Indicator values are used directly as the radial distances in each country's profile.</p>
+      </div>
     </div>
   </section>
 </main>
@@ -128,7 +127,6 @@ let selected = countries[0];
 let sortKey = "rank", sortDir = 1;
 countries.forEach(c=>{const o=document.createElement("option");o.value=c.country;o.textContent=c.flag+" "+c.country;select.appendChild(o)});
 select.value=selected.country;
-document.getElementById("weights").innerHTML=weights.map(([n,w])=>`<div class="weight"><span>${n}</span><strong>${w}</strong></div>`).join("");
 function fmt(v){return Number(v).toFixed(3)}
 function renderProfile(c){
   selected=c;
