@@ -1,0 +1,431 @@
+/* GEOGRAθIKA — site-wide layout */
+
+:root {
+    --blue: #2476b9;
+    --blue-dark: #18588d;
+    --sky: #38b6ff;
+    --purple: #8a4de8;
+    --ink: #243449;
+    --muted: #64748b;
+    --pale: #f4f8fc;
+    --white: #ffffff;
+    --content-width: 1180px;
+    --section-space: clamp(64px, 8vw, 108px);
+}
+
+* { box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 24px;
+}
+
+body {
+    margin: 0;
+    font-family: 'Manrope', sans-serif;
+    color: var(--ink);
+    background: var(--white);
+    line-height: 1.65;
+}
+
+img { max-width: 100%; }
+
+/* 1. MAIN BANNER — intentionally remains large */
+#banner {
+    width: 100%;
+    min-height: 720px;
+    background: var(--sky);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 24px;
+}
+
+.banner-logo {
+    display: block;
+    width: 100%;
+    height: 720px;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* Shared section rhythm */
+main > section {
+    position: relative;
+    padding: var(--section-space) max(6%, calc((100% - var(--content-width)) / 2));
+}
+
+main > section h2 {
+    margin: 0 0 16px;
+    color: var(--blue);
+    font-size: clamp(30px, 3.4vw, 42px);
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+}
+
+main > section p {
+    max-width: 760px;
+    margin: 0 0 24px;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.75;
+}
+
+/* 2. ABOUT — two balanced columns */
+#about {
+    min-height: 390px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    background: var(--pale);
+}
+
+.about-content {
+    flex: 1;
+    max-width: 680px;
+}
+
+.about-content h2 {
+    margin-bottom: 22px;
+}
+
+.about-text {
+    padding: 32px 38px;
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 12px 35px rgba(36, 52, 73, 0.08);
+}
+
+.about-text p {
+    margin: 0;
+}
+
+.about-decoration {
+    width: clamp(170px, 22vw, 250px);
+    aspect-ratio: 1;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--sky), var(--purple));
+}
+
+/* 3. DESIGNS — continuous, interactive poster showcase */
+#designs {
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 8% 50%, rgba(56, 182, 255, 0.10), transparent 32%),
+        radial-gradient(ellipse at 92% 45%, rgba(138, 77, 232, 0.09), transparent 30%),
+        var(--white);
+    overflow: hidden;
+}
+
+.designs-heading { max-width: 760px; margin: 0 auto; }
+
+.section-kicker {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--purple);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+}
+
+.designs-heading h2 { margin-bottom: 12px; }
+.designs-heading p { margin: 0 auto; }
+
+.design-marquee {
+    position: relative;
+    width: 100vw;
+    margin: 58px calc(50% - 50vw) 0;
+    overflow: hidden;
+    padding: 30px 0 42px;
+    cursor: pointer;
+    isolation: isolate;
+}
+
+.design-marquee::before,
+.design-marquee::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    bottom: 0;
+    width: clamp(28px, 8vw, 130px);
+    pointer-events: none;
+}
+
+.design-marquee::before {
+    left: 0;
+    background: linear-gradient(90deg, var(--white), transparent);
+}
+
+.design-marquee::after {
+    right: 0;
+    background: linear-gradient(270deg, var(--white), transparent);
+}
+
+.design-track {
+    display: flex;
+    width: max-content;
+    animation: design-scroll 34s linear infinite;
+    will-change: transform;
+}
+
+.design-set {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+}
+
+.design-item {
+    display: block;
+    width: clamp(330px, 33vw, 450px);
+    aspect-ratio: 155 / 220;
+    flex: 0 0 auto;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0;
+    background: #f7f9fc;
+    box-shadow: none;
+    cursor: pointer;
+    transform: none;
+    transition: filter 0.25s ease;
+}
+
+.design-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.design-item:hover,
+.design-item:focus-visible {
+    filter: brightness(1.06);
+    outline: 3px solid rgba(56, 182, 255, 0.75);
+    outline-offset: -3px;
+}
+
+@keyframes design-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+.design-marquee.is-paused .design-track,
+.design-marquee:hover .design-track {
+    animation-play-state: paused;
+}
+
+.design-hint {
+    margin: 0 auto 26px !important;
+    font-size: 13px !important;
+    letter-spacing: 0.02em;
+}
+
+.designs-button,
+#work a,
+#opinions a,
+#country-evolution a {
+    display: inline-block;
+    padding: 13px 25px;
+    border-radius: 30px;
+    background: var(--blue);
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 700;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.designs-button:hover,
+#work a:hover,
+#opinions a:hover,
+#country-evolution a:hover {
+    background: var(--blue-dark);
+    transform: translateY(-2px);
+}
+
+/* Refined spacing below the banner */
+
+#about {
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+#designs {
+    padding-top: 90px;
+    padding-bottom: 90px;
+}
+
+/* 4. RECYCLED SITES */
+#recycled-sites { background: #f4f8fc; }
+#recycled-sites > h2,
+#recycled-sites > p,
+#recycled-sites > .site-gallery { width: min(100%, var(--content-width)); margin-left: auto; margin-right: auto; }
+#recycled-sites .site-gallery { min-height: 100px; }
+
+/* 5. CURRENT WORK AND LAB */
+#work { background: #ffffff; }
+#work > h2,
+#work > p,
+#work > a,
+#work > h3 { max-width: var(--content-width); }
+#work > h3 {
+    margin: 58px 0 12px;
+    color: var(--purple);
+    font-size: 26px;
+    line-height: 1.2;
+}
+#work > h3 + p { margin-bottom: 22px; }
+
+/* 6. COUNTRY EVOLUTION */
+#country-evolution { background: #f4f8fc; }
+
+/* 7. CONTACT */
+#contact {
+    background: #ffffff
+}
+
+/* Footer aligned to the same content grid */
+footer {
+    padding: 28px max(6%, calc((100% - var(--content-width)) / 2));
+    background: #1e3550;
+    color: #eaf4ff;
+    text-align: center;
+}
+
+footer p { margin: 0; }
+
+/* Tablet */
+@media (max-width: 900px) {
+    #banner, .banner-logo { min-height: 560px; height: 560px; }
+    #about { gap: 36px; }
+    .design-gallery { max-width: 700px; }
+}
+
+/* Mobile */
+@media (max-width: 620px) {
+    #banner, .banner-logo { min-height: 420px; height: 420px; }
+    #banner { padding: 16px; }
+
+    main > section {
+        padding: 62px 7%;
+    }
+
+    main > section h2 { font-size: 31px; }
+    main > section p { font-size: 16px; }
+
+    #about {
+        min-height: auto;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 34px;
+    }
+
+    .about-decoration {
+        width: 145px;
+        align-self: center;
+    }
+
+    .design-gallery {
+        column-gap: 24px;
+        row-gap: 36px;
+        margin: 38px auto 42px;
+    }
+
+    .design-item {
+        width: min(37vw, 145px);
+        flex-basis: min(37vw, 145px);
+    }
+
+    #work > h3 { margin-top: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+
+
+@media (max-width: 620px) {
+    .design-marquee {
+        margin-top: 38px;
+        padding: 24px 0 34px;
+    }
+
+    .design-set { gap: 28px; }
+    .design-item { width: 145px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .design-track { animation: none; }
+    .design-set[aria-hidden="true"] { display: none; }
+}
+
+
+.gwbi-card {
+    background: linear-gradient(120deg, #0b5ed7, #477fe8);
+    color: white;
+    padding: 40px;
+    border-radius: 18px;
+    margin: 30px 0;
+}
+
+.gwbi-card h2 {
+    color: white;
+    border: none;
+    margin-top: 12px;
+}
+
+.project-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    opacity: 0.8;
+}
+
+.gwbi-button {
+    display: inline-block;
+    background: white;
+    color: #0b5ed7;
+    padding: 12px 22px;
+    border-radius: 8px;
+    margin-top: 15px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.gwbi-button:hover {
+    background: #edf3ff;
+    text-decoration: none;
+}
+
+.gwbi-card p {
+    color: white;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.contact-links a {
+    display: inline-block;
+    padding: 12px 22px;
+    background: #38b6ff;
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.contact-links a:hover {
+    background: #2196e3;
+    transform: translateY(-3px);
+}

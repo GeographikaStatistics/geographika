@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['\\(', '\\)']],
+      displayMath: [['\\[', '\\]']]
+    },
+    svg: {
+      fontCache: 'global'
+    }
+  };
+</script>
+
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Global Wellbeing Index — country ranking, methodology and interactive map.">
+<title>Global Wellbeing Index</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0b5ed7;--blue-dark:#0848a3;--ink:#202a36;--muted:#687586;--line:#e2e8f0;--paper:#fff;--bg:#f2f6fa;--purple:#7541b8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",Arial,sans-serif;line-height:1.6}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.page{width:min(1120px,calc(100% - 36px));margin:34px auto 50px;background:var(--paper);border:1px solid #e7edf4;border-radius:16px;box-shadow:0 8px 30px rgba(30,55,90,.08);overflow:hidden}
+.hero{padding:42px 48px 36px;background:linear-gradient(135deg,#fff 0%,#f5f9ff 100%);border-bottom:1px solid var(--line)}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--blue);margin:0 0 10px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.12;letter-spacing:-.04em;color:#124c9e;margin:0}
+.subtitle{font-size:17px;color:var(--muted);margin:12px 0 0}
+nav{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+nav a{font-size:13px;font-weight:700;color:#24558f;background:#eaf2ff;padding:8px 13px;border-radius:7px}
+nav a:hover{background:#dceaff;text-decoration:none}
+nav a.home-link{background:#0b5ed7;color:#fff}
+nav a.home-link:hover{background:#0848a3}
+main{padding:0 48px 42px}
+section{padding:34px 0 8px;scroll-margin-top:20px}
+h2{font-size:23px;letter-spacing:-.025em;color:#1455ad;margin:0 0 13px;padding-bottom:9px;border-bottom:2px solid #e5edf7}
+h3{font-size:16px;margin:22px 0 8px;color:#24466f}
+p{margin:8px 0 13px}
+.lead{font-size:16px;max-width:850px;color:#3d4a59}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 4px}
+.stat{background:#f5f8fc;border:1px solid #e5edf6;border-radius:10px;padding:15px 17px}
+.stat strong{display:block;font-size:24px;line-height:1.25;color:#1455ad}
+.stat span{font-size:12px;color:var(--muted);font-weight:600}
+.map-wrap{background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:12px;min-height:300px}
+#world-map{width:100%;height:auto;display:block;min-height:270px}
+.country-shape{stroke:#fff;stroke-width:.55;cursor:pointer;transition:opacity .15s}
+.country-shape:hover{stroke:#172b4d;stroke-width:1.3;opacity:.85}
+.map-note,.muted{font-size:12px;color:var(--muted)}
+.legend{display:flex;align-items:center;flex-wrap:wrap;gap:9px 16px;margin:12px 2px 0;font-size:12px;color:var(--muted)}
+.gradient{width:150px;height:9px;border-radius:10px;background:linear-gradient(90deg,#e94b5a 0%,#f28a45 16.666%,#f0d34f 33.333%,#65b96d 50%,#399cbd 66.666%,#5264c9 83.333%,#9252bd 100%)}
+.purple-key{display:inline-block;width:10px;height:10px;background:var(--purple);border-radius:2px}
+.map-status{margin:8px 2px 0;font-size:12px;color:var(--muted)}
+.table-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 10px}
+input,select{font:inherit;border:1px solid #d7e0eb;border-radius:8px;padding:10px 12px;background:white;color:var(--ink)}
+input{flex:1;min-width:200px}select{min-width:145px}
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{position:sticky;top:0;background:#0b5ed7;color:white;text-align:left;padding:11px 13px;font-size:12px;letter-spacing:.03em;white-space:nowrap}
+thead th:first-child{width:70px;text-align:center}
+tbody td{padding:8px 13px;border-bottom:1px solid #e9eef4}
+tbody tr:nth-child(even){background:#f7f9fc}
+tbody tr:hover{background:#e9f2ff}
+td.rank{text-align:center;color:#6b7785;font-variant-numeric:tabular-nums}
+.country{font-weight:600}
+.flag{display:inline-block;width:34px;font-size:18px}
+.score{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.estimate{color:#b26a16;font-weight:800}
+.formula{background:#f5f8fc;border:1px solid #e4ebf4;border-radius:10px;padding:17px 20px;margin:15px 0;font-family:"DM Sans",Arial,sans-serif;font-size:16px;overflow-x:auto}
+.formula small{display:block;font:12px "DM Sans",Arial,sans-serif;color:var(--muted);margin-top:8px}
+.indicators{width:100%;border-collapse:collapse;margin-top:10px}
+.indicators th{background:#eaf2ff;color:#214e89;text-align:left}
+.indicators th,.indicators td{padding:10px 12px;border-bottom:1px solid var(--line)}
+.note{padding:13px 16px;background:#fff9ed;border-left:3px solid #e0a33a;border-radius:5px;color:#5c4a2a;font-size:13px;margin-top:16px}
+footer{padding:20px 48px;background:#f7f9fc;border-top:1px solid var(--line);color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:700px){.page{width:calc(100% - 16px);margin:8px auto 20px;border-radius:12px}.hero{padding:30px 22px 25px}main{padding:0 22px 30px}footer{padding:18px 22px}.stats{grid-template-columns:1fr 1fr}h2{font-size:21px}}
+@media(max-width:420px){.stats{grid-template-columns:1fr}.table-tools{display:block}input{width:100%}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="hero">
+<h1>🌍 Global Wellbeing Index</h1>
+<nav aria-label="Page navigation">
+<a href="index.html" class="home-link">← Geograθika homepage</a><a href="#overview">Overview</a><a href="#map">World map</a><a href="#ranking">Ranking</a><a href="#methodology">Methodology</a>
+</nav>
+</header>
+<main>
+<section id="overview">
+<h2>👋 About the index</h2>
+<p class="lead">The <strong>Global Wellbeing Index (GWbI)</strong> is the first independent composite index I have ever created. In its early stages, I rushed the process and occasionally relied on low-quality data. This version aims to preserve the original design, recalculate the data consistently, and integrate the old website into an improved page for my personal site.</p>
+<div class="stats">
+<div class="stat"><strong>177</strong><span>COUNTRIES & TERRITORIES</span></div>
+<div class="stat"><strong>2.637</strong><span>HIGHEST SCORE · SINGAPORE</span></div>
+<div class="stat"><strong>0.427</strong><span>LOWEST SCORE · SOMALIA</span></div>
+</div>
+</section>
+<section id="map">
+<h2>🗺️ Global overview</h2>
+<p>Explore the distribution of GWbI scores across the world. Select a country on the map to highlight its position in the ranking.</p>
+<div class="map-wrap"><svg id="world-map" viewBox="0 0 960 470" role="img" aria-label="World map coloured by Global Wellbeing Index score"></svg></div>
+<div class="legend"><span>0.500</span><span class="gradient"></span><span>2.000</span><span>1.000 = yellow</span><span class="estimate">* Estimated score</span></div>
+<p class="map-status" id="map-status">Loading map geography…</p>
+</section>
+<section id="ranking">
+<h2>🏆 Country ranking</h2>
+<p>Countries are ordered from the highest to the lowest GWbI score. An asterisk indicates an estimated score.</p>
+<div class="table-tools">
+<input id="search" type="search" placeholder="Search for a country…" aria-label="Search countries">
+</div>
+<div class="table-scroll">
+<table id="ranking-table"><thead><tr><th>Rank</th><th>Country / territory</th><th style="text-align:right">GWbI score</th></tr></thead>
+<tbody><tr data-country="singapore" data-rank="1" data-score="2.637" data-code="SGP">
+      <td class="rank">1</td><td class="country"><span class="flag">🇸🇬</span>Singapore</td>
+      <td class="score">2.637</td></tr><tr data-country="luxembourg" data-rank="2" data-score="2.413" data-code="LUX">
+      <td class="rank">2</td><td class="country"><span class="flag">🇱🇺</span>Luxembourg</td>
+      <td class="score">2.413 <span class="estimate" title="Estimated score">*</span></td></tr><tr data-country="ireland" data-rank="3" data-score="2.373" data-code="IRL">
+      <td class="rank">3</td><td class="country"><span class="flag">🇮🇪</span>Ireland</td>
+      <td class="score">2.373</td></tr><tr data-country="norway" data-rank="4" data-score="2.070" data-code="NOR">
+      <td class="rank">4</td><td class="country"><span class="flag">🇳🇴</span>Norway</td>
+      <td class="score">2.070</td></tr><tr data-country="switzerland" data-rank="5" data-score="2.059" data-code="CHE">
+      <td class="rank">5</td><td class="country"><span class="flag">🇨🇭</span>Switzerland</td>
+      <td class="score">2.059</td></tr><tr data-country="denmark" data-rank="6" data-score="1.941" data-code="DNK">
+      <td class="rank">6</td><td class="country"><span class="flag">🇩🇰</span>Denmark</td>
+      <td class="score">1.941</td></tr><tr data-country="taiwan" data-rank="7" data-score="1.894" data-code="TWN">
+      <td class="rank">7</td><td class="country"><span class="flag">🇹🇼</span>Taiwan</td>
+      <td class="score">1.894</td></tr><tr data-country="iceland" data-rank="8" data-score="1.888" data-code="ISL">
+      <td class="rank">8</td><td class="country"><span class="flag">🇮🇸</span>Iceland</td>
+      <td class="score">1.888</td></tr><tr data-country="netherlands" data-rank="9" data-score="1.836" data-code="NLD">
+      <td class="rank">9</td><td class="country"><span class="flag">🇳🇱</span>Netherlands</td>
+      <td class="score">1.836</td></tr><tr data-country="qatar" data-rank="10" data-score="1.828" data-code="QAT">
+      <td class="rank">10</td><td class="country"><span class="flag">🇶🇦</span>Qatar</td>
+      <td class="score">1.828</td></tr><tr data-country="brunei darussalam" data-rank="11" data-score="1.777" data-code="BRN">
+      <td class="rank">11</td><td class="country"><span class="flag">🇧🇳</span>Brunei Darussalam</td>
+      <td class="score">1.777 <span class="estimate" title="Estimated score">*</span></td></tr><tr data-country="finland" data-rank="12" data-score="1.754" data-code="FIN">
+      <td class="rank">12</td><td class="country"><span class="flag">🇫🇮</span>Finland</td>
+      <td class="score">1.754</td></tr><tr data-country="germany" data-rank="13" data-score="1.748" data-code="DEU">
+      <td class="rank">13</td><td class="country"><span class="flag">🇩🇪</span>Germany</td>
+      <td class="score">1.748</td></tr><tr data-country="sweden" data-rank="14" data-score="1.743" data-code="SWE">
+      <td class="rank">14</td><td class="country"><span class="flag">🇸🇪</span>Sweden</td>
+      <td class="score">1.743</td></tr><tr data-country="austria" data-rank="15" data-score="1.740" data-code="AUT">
+      <td class="rank">15</td><td class="country"><span class="flag">🇦🇹</span>Austria</td>
+      <td class="score">1.740</td></tr><tr data-country="united states" data-rank="16" data-score="1.729" data-code="USA">
+      <td class="rank">16</td><td class="country"><span class="flag">🇺🇸</span>United States</td>
+      <td class="score">1.729</td></tr><tr data-country="australia" data-rank="17" data-score="1.720" data-code="AUS">
+      <td class="rank">17</td><td class="country"><span class="flag">🇦🇺</span>Australia</td>
+      <td class="score">1.720</td></tr><tr data-country="belgium" data-rank="18" data-score="1.710" data-code="BEL">
+      <td class="rank">18</td><td class="country"><span class="flag">🇧🇪</span>Belgium</td>
+      <td class="score">1.710</td></tr><tr data-country="united arab emirates" data-rank="19" data-score="1.706" data-code="ARE">
+      <td class="rank">19</td><td class="country"><span class="flag">🇦🇪</span>United Arab Emirates</td>
+      <td class="score">1.706</td></tr><tr data-country="canada" data-rank="20" data-score="1.694" data-code="CAN">
+      <td class="rank">20</td><td class="country"><span class="flag">🇨🇦</span>Canada</td>
+      <td class="score">1.694</td></tr><tr data-country="new zealand" data-rank="21" data-score="1.652" data-code="NZL">
+      <td class="rank">21</td><td class="country"><span class="flag">🇳🇿</span>New Zealand</td>
+      <td class="score">1.652</td></tr><tr data-country="united kingdom" data-rank="22" data-score="1.616" data-code="GBR">
+      <td class="rank">22</td><td class="country"><span class="flag">🇬🇧</span>United Kingdom</td>
+      <td class="score">1.616</td></tr><tr data-country="guyana" data-rank="23" data-score="1.608" data-code="GUY">
+      <td class="rank">23</td><td class="country"><span class="flag">🇬🇾</span>Guyana</td>
+      <td class="score">1.608</td></tr><tr data-country="japan" data-rank="24" data-score="1.593" data-code="JPN">
+      <td class="rank">24</td><td class="country"><span class="flag">🇯🇵</span>Japan</td>
+      <td class="score">1.593</td></tr><tr data-country="malta" data-rank="25" data-score="1.588" data-code="MLT">
+      <td class="rank">25</td><td class="country"><span class="flag">🇲🇹</span>Malta</td>
+      <td class="score">1.588 <span class="estimate" title="Estimated score">*</span></td></tr><tr data-country="south korea" data-rank="26" data-score="1.587" data-code="KOR">
+      <td class="rank">26</td><td class="country"><span class="flag">🇰🇷</span>South Korea</td>
+      <td class="score">1.587</td></tr><tr data-country="slovenia" data-rank="27" data-score="1.563" data-code="SVN">
+      <td class="rank">27</td><td class="country"><span class="flag">🇸🇮</span>Slovenia</td>
+      <td class="score">1.563</td></tr><tr data-country="czechia" data-rank="28" data-score="1.550" data-code="CZE">
+      <td class="rank">28</td><td class="country"><span class="flag">🇨🇿</span>Czechia</td>
+      <td class="score">1.550</td></tr><tr data-country="france" data-rank="29" data-score="1.547" data-code="FRA">
+      <td class="rank">29</td><td class="country"><span class="flag">🇫🇷</span>France</td>
+      <td class="score">1.547</td></tr><tr data-country="estonia" data-rank="30" data-score="1.534" data-code="EST">
+      <td class="rank">30</td><td class="country"><span class="flag">🇪🇪</span>Estonia</td>
+      <td class="score">1.534</td></tr><tr data-country="lithuania" data-rank="31" data-score="1.532" data-code="LTU">
+      <td class="rank">31</td><td class="country"><span class="flag">🇱🇹</span>Lithuania</td>
+      <td class="score">1.532</td></tr><tr data-country="saudi arabia" data-rank="32" data-score="1.527" data-code="SAU">
+      <td class="rank">32</td><td class="country"><span class="flag">🇸🇦</span>Saudi Arabia</td>
+      <td class="score">1.527</td></tr><tr data-country="italy" data-rank="33" data-score="1.502" data-code="ITA">
+      <td class="rank">33</td><td class="country"><span class="flag">🇮🇹</span>Italy</td>
+      <td class="score">1.502</td></tr><tr data-country="cyprus" data-rank="34" data-score="1.494" data-code="CYP">
+      <td class="rank">34</td><td class="country"><span class="flag">🇨🇾</span>Cyprus</td>
+      <td class="score">1.494</td></tr><tr data-country="poland" data-rank="35" data-score="1.467" data-code="POL">
+      <td class="rank">35</td><td class="country"><span class="flag">🇵🇱</span>Poland</td>
+      <td class="score">1.467</td></tr><tr data-country="spain" data-rank="36" data-score="1.466" data-code="ESP">
+      <td class="rank">36</td><td class="country"><span class="flag">🇪🇸</span>Spain</td>
+      <td class="score">1.466</td></tr><tr data-country="portugal" data-rank="37" data-score="1.439" data-code="PRT">
+      <td class="rank">37</td><td class="country"><span class="flag">🇵🇹</span>Portugal</td>
+      <td class="score">1.439</td></tr><tr data-country="bahrain" data-rank="38" data-score="1.427" data-code="BHR">
+      <td class="rank">38</td><td class="country"><span class="flag">🇧🇭</span>Bahrain</td>
+      <td class="score">1.427</td></tr><tr data-country="bahamas" data-rank="39" data-score="1.406" data-code="BHS">
+      <td class="rank">39</td><td class="country"><span class="flag">🇧🇸</span>Bahamas</td>
+      <td class="score">1.406 <span class="estimate" title="Estimated score">*</span></td></tr><tr data-country="israel" data-rank="40" data-score="1.394" data-code="ISR">
+      <td class="rank">40</td><td class="country"><span class="flag">🇮🇱</span>Israel</td>
+      <td class="score">1.394</td></tr><tr data-country="croatia" data-rank="41" data-score="1.384" data-code="HRV">
+      <td class="rank">41</td><td class="country"><span class="flag">🇭🇷</span>Croatia</td>
+      <td class="score">1.384</td></tr><tr data-country="latvia" data-rank="42" data-score="1.383" data-code="LVA">
+      <td class="rank">42</td><td class="country"><span class="flag">🇱🇻</span>Latvia</td>
+      <td class="score">1.383</td></tr><tr data-country="slovakia" data-rank="43" data-score="1.350" data-code="SVK">
+      <td class="rank">43</td><td class="country"><span class="flag">🇸🇰</span>Slovakia</td>
+      <td class="score">1.350</td></tr><tr data-country="malaysia" data-rank="44" data-score="1.343" data-code="MYS">
+      <td class="rank">44</td><td class="country"><span class="flag">🇲🇾</span>Malaysia</td>
+      <td class="score">1.343</td></tr><tr data-country="uruguay" data-rank="45" data-score="1.340" data-code="URY">
+      <td class="rank">45</td><td class="country"><span class="flag">🇺🇾</span>Uruguay</td>
+      <td class="score">1.340</td></tr><tr data-country="hungary" data-rank="46" data-score="1.333" data-code="HUN">
+      <td class="rank">46</td><td class="country"><span class="flag">🇭🇺</span>Hungary</td>
+      <td class="score">1.333</td></tr><tr data-country="oman" data-rank="47" data-score="1.324" data-code="OMN">
+      <td class="rank">47</td><td class="country"><span class="flag">🇴🇲</span>Oman</td>
+      <td class="score">1.324</td></tr><tr data-country="seychelles" data-rank="48" data-score="1.319" data-code="SYC">
+      <td class="rank">48</td><td class="country"><span class="flag">🇸🇨</span>Seychelles</td>
+      <td class="score">1.319 <span class="estimate" title="Estimated score">*</span></td></tr><tr data-country="greece" data-rank="49" data-score="1.308" data-code="GRC">
+      <td class="rank">49</td><td class="country"><span class="flag">🇬🇷</span>Greece</td>
+      <td class="score">1.308</td></tr><tr data-country="romania" data-rank="50" data-score="1.291" data-code="ROU">
+      <td class="rank">50</td><td class="country"><span class="flag">🇷🇴</span>Romania</td>
+      <td class="score">1.291</td></tr><tr data-country="chile" data-rank="51" data-score="1.279" data-code="CHL">
+      <td class="rank">51</td><td class="country"><span class="flag">🇨🇱</span>Chile</td>
+      <td class="score">1.279</td></tr><tr data-country="kuwait" data-rank="52" data-score="1.255" data-code="KWT">
+      <td class="rank">52</td><td class="country"><span class="flag">🇰🇼</span>Kuwait</td>
+      <td class="score">1.255</td></tr><tr data-country="kazakhstan" data-rank="53" data-score="1.252" data-code="KAZ">
+      <td class="rank">53</td><td class="country"><span class="flag">🇰🇿</span>Kazakhstan</td>
+      <td class="score">1.252</td></tr><tr data-country="bulgaria" data-rank="54" data-score="1.245" data-code="BGR">
+      <td class="rank">54</td><td class="country"><span class="flag">🇧🇬</span>Bulgaria</td>
+      <td class="score">1.245</td></tr><tr data-country="barbados" data-rank="55" data-score="1.226" data-code="BRB">
+      <td class="rank">55</td><td class="country"><span class="flag">🇧🇧</span>Barbados</td>
+      <td class="score">1.226 <span class="estimate" title="Estimated score">*</span></td></tr><tr data-country="montenegro" data-rank="56" data-score="1.216" data-code="MNE">
+      <td class="rank">56</td><td class="country"><span class="flag">🇲🇪</span>Montenegro</td>
+      <td class="score">1.216</td></tr><tr data-country="panama" data-rank="57" data-score="1.213" data-code="PAN">
+      <td class="rank">57</td><td class="country"><span class="flag">🇵🇦</span>Panama</td>
+      <td class="score">1.213</td></tr><tr data-country="mauritius" data-rank="58" data-score="1.197" data-code="MUS">
+      <td class="rank">58</td><td class="country"><span class="flag">🇲🇺</span>Mauritius</td>
+      <td class="score">1.197</td></tr><tr data-country="costa rica" data-rank="58" data-score="1.197" data-code="CRI">
+      <td class="rank">58</td><td class="country"><span class="flag">🇨🇷</span>Costa Rica</td>
+      <td class="score">1.197</td></tr><tr data-country="cuba" data-rank="60" data-score="1.168" data-code="CUB">
+      <td class="rank">60</td><td class="country"><span class="flag">🇨🇺</span>Cuba</td>
+      <td class="score">1.168 <span class="estimate" title="Estimated score">*</span></td></tr><tr data-country="saint lucia" data-rank="61" data-score="1.159" data-code="LCA">
+      <td class="rank">61</td><td class="country"><span class="flag">🇱🇨</span>Saint Lucia</td>
+      <td class="score">1.159 <span class="estimate" title="Estimated score">*</span></td></tr><tr data-country="saint vincent and the grenadines" data-rank="62" data-score="1.157" data-code="VCT">
+      <td class="rank">62</td><td class="country"><span class="flag">🇻🇨</span>Saint Vincent and the Grenadines</td>
+      <td class="score">1.157 <span class="estimate" title="Estimated score">*</span></td></tr><tr data-country="trinidad and tobago" data-rank="63" data-score="1.152" data-code="TTO">
+      <td class="rank">63</td><td class="country"><span class="flag">🇹🇹</span>Trinidad and Tobago</td>
+      <td class="score">1.152</td></tr><tr data-country="georgia" data-rank="64" data-score="1.146" data-code="GEO">
+      <td class="rank">64</td><td class="country"><span class="flag">🇬🇪</span>Georgia</td>
+      <td class="score">1.146</td></tr><tr data-country="maldives" data-rank="65" data-score="1.133" data-code="MDV">
+      <td class="rank">65</td><td class="country"><span class="flag">🇲🇻</span>Maldives</td>
+      <td class="score">1.133 <span class="estimate" title="Estimated score">*</span></td></tr><tr data-country="russian federation" data-rank="66" data-score="1.125" data-code="RUS">
+      <td class="rank">66</td><td class="country"><span class="flag">🇷🇺</span>Russian Federation</td>
+      <td class="score">1.125</td></tr><tr data-country="bhutan" data-rank="67" data-score="1.121" data-code="BTN">
+      <td class="rank">67</td><td class="country"><span class="flag">🇧🇹</span>Bhutan</td>
+      <td class="score">1.121</td></tr><tr data-country="grenada" data-rank="67" data-score="1.121" data-code="GRD">
+      <td class="rank">67</td><td class="country"><span class="flag">🇬🇩</span>Grenada</td>
+      <td class="score">1.121 <span class="estimate" title="Estimated score">*</span></td></tr><tr data-country="türkiye" data-rank="69" data-score="1.119" data-code="TUR">
+      <td class="rank">69</td><td class="country"><span class="flag">🇹🇷</span>Türkiye</td>
+      <td class="score">1.119</td></tr><tr data-country="dominica" data-rank="70" data-score="1.109" data-code="DMA">
+      <td class="rank">70</td><td class="country"><span class="flag">🇩🇲</span>Dominica</td>
+      <td class="score">1.109 <span class="estimate" title="Estimated score">*</span></td></tr><tr data-country="north macedonia" data-rank="71" data-score="1.107" data-code="MKD">
+      <td class="rank">71</td><td class="country"><span class="flag">🇲🇰</span>North Macedonia</td>
+      <td class="score">1.107</td></tr><tr data-country="serbia" data-rank="72" data-score="1.102" data-code="SRB">
+      <td class="rank">72</td><td class="country"><span class="flag">🇷🇸</span>Serbia</td>
+      <td class="score">1.102</td></tr><tr data-country="botswana" data-rank="73" data-score="1.101" data-code="BWA">
+      <td class="rank">73</td><td class="country"><span class="flag">🇧🇼</span>Botswana</td>
+      <td class="score">1.101</td></tr><tr data-country="albania" data-rank="74" data-score="1.098" data-code="ALB">
+      <td class="rank">74</td><td class="country"><span class="flag">🇦🇱</span>Albania</td>
+      <td class="score">1.098</td></tr><tr data-country="belarus" data-rank="75" data-score="1.096" data-code="BLR">
+      <td class="rank">75</td><td class="country"><span class="flag">🇧🇾</span>Belarus</td>
+      <td class="score">1.096</td></tr><tr data-country="armenia" data-rank="76" data-score="1.093" data-code="ARM">
+      <td class="rank">76</td><td class="country"><span class="flag">🇦🇲</span>Armenia</td>
+      <td class="score">1.093</td></tr><tr data-country="argentina" data-rank="77" data-score="1.089" data-code="ARG">
+      <td class="rank">77</td><td class="country"><span class="flag">🇦🇷</span>Argentina</td>
+      <td class="score">1.089</td></tr><tr data-country="china" data-rank="78" data-score="1.088" data-code="CHN">
+      <td class="rank">78</td><td class="country"><span class="flag">🇨🇳</span>China</td>
+      <td class="score">1.088</td></tr><tr data-country="fiji" data-rank="79" data-score="1.056" data-code="FJI">
+      <td class="rank">79</td><td class="country"><span class="flag">🇫🇯</span>Fiji</td>
+      <td class="score">1.056 <span class="estimate" title="Estimated score">*</span></td></tr><tr data-country="bosnia and herzegovina" data-rank="80" data-score="1.048" data-code="BIH">
+      <td class="rank">80</td><td class="country"><span class="flag">🇧🇦</span>Bosnia and Herzegovina</td>
+      <td class="score">1.048</td></tr><tr data-country="dominican republic" data-rank="81" data-score="1.047" data-code="DOM">
+      <td class="rank">81</td><td class="country"><span class="flag">🇩🇴</span>Dominican Republic</td>
+      <td class="score">1.047</td></tr><tr data-country="kosovo" data-rank="82" data-score="1.033" data-code="XKO">
+      <td class="rank">82</td><td class="country"><span class="flag">🇽🇰</span>Kosovo</td>
+      <td class="score">1.033</td></tr><tr data-country="moldova" data-rank="83" data-score="1.023" data-code="MDA">
+      <td class="rank">83</td><td class="country"><span class="flag">🇲🇩</span>Moldova</td>
+      <td class="score">1.023</td></tr><tr data-country="cabo verde" data-rank="84" data-score="1.012" data-code="CPV">
+      <td class="rank">84</td><td class="country"><span class="flag">🇨🇻</span>Cabo Verde</td>
+      <td class="score">1.012 <span class="estimate" title="Estimated score">*</span></td></tr><tr data-country="vietnam" data-rank="85" data-score="1.008" data-code="VNM">
+      <td class="rank">85</td><td class="country"><span class="flag">🇻🇳</span>Vietnam</td>
+      <td class="score">1.008</td></tr><tr data-country="suriname" data-rank="86" data-score="0.996" data-code="SUR">
+      <td class="rank">86</td><td class="country"><span class="flag">🇸🇷</span>Suriname</td>
+      <td class="score">0.996 <span class="estimate" title="Estimated score">*</span></td></tr><tr data-country="thailand" data-rank="86" data-score="0.996" data-code="THA">
+      <td class="rank">86</td><td class="country"><span class="flag">🇹🇭</span>Thailand</td>
+      <td class="score">0.996</td></tr><tr data-country="jordan" data-rank="88" data-score="0.987" data-code="JOR">
+      <td class="rank">88</td><td class="country"><span class="flag">🇯🇴</span>Jordan</td>
+      <td class="score">0.987</td></tr><tr data-country="mongolia" data-rank="89" data-score="0.983" data-code="MNG">
+      <td class="rank">89</td><td class="country"><span class="flag">🇲🇳</span>Mongolia</td>
+      <td class="score">0.983</td></tr><tr data-country="azerbaijan" data-rank="90" data-score="0.982" data-code="AZE">
+      <td class="rank">90</td><td class="country"><span class="flag">🇦🇿</span>Azerbaijan</td>
+      <td class="score">0.982</td></tr><tr data-country="sri lanka" data-rank="91" data-score="0.979" data-code="LKA">
+      <td class="rank">91</td><td class="country"><span class="flag">🇱🇰</span>Sri Lanka</td>
+      <td class="score">0.979</td></tr><tr data-country="uzbekistan" data-rank="92" data-score="0.959" data-code="UZB">
+      <td class="rank">92</td><td class="country"><span class="flag">🇺🇿</span>Uzbekistan</td>
+      <td class="score">0.959</td></tr><tr data-country="jamaica" data-rank="93" data-score="0.957" data-code="JAM">
+      <td class="rank">93</td><td class="country"><span class="flag">🇯🇲</span>Jamaica</td>
+      <td class="score">0.957</td></tr><tr data-country="gabon" data-rank="94" data-score="0.952" data-code="GAB">
+      <td class="rank">94</td><td class="country"><span class="flag">🇬🇦</span>Gabon</td>
+      <td class="score">0.952</td></tr><tr data-country="brazil" data-rank="95" data-score="0.949" data-code="BRA">
+      <td class="rank">95</td><td class="country"><span class="flag">🇧🇷</span>Brazil</td>
+      <td class="score">0.949</td></tr><tr data-country="south africa" data-rank="96" data-score="0.940" data-code="ZAF">
+      <td class="rank">96</td><td class="country"><span class="flag">🇿🇦</span>South Africa</td>
+      <td class="score">0.940</td></tr><tr data-country="turkmenistan" data-rank="97" data-score="0.939" data-code="TKM">
+      <td class="rank">97</td><td class="country"><span class="flag">🇹🇲</span>Turkmenistan</td>
+      <td class="score">0.939</td></tr><tr data-country="colombia" data-rank="98" data-score="0.936" data-code="COL">
+      <td class="rank">98</td><td class="country"><span class="flag">🇨🇴</span>Colombia</td>
+      <td class="score">0.936</td></tr><tr data-country="peru" data-rank="99" data-score="0.926" data-code="PER">
+      <td class="rank">99</td><td class="country"><span class="flag">🇵🇪</span>Peru</td>
+      <td class="score">0.926</td></tr><tr data-country="indonesia" data-rank="100" data-score="0.925" data-code="IDN">
+      <td class="rank">100</td><td class="country"><span class="flag">🇮🇩</span>Indonesia</td>
+      <td class="score">0.925</td></tr><tr data-country="egypt" data-rank="100" data-score="0.925" data-code="EGY">
+      <td class="rank">100</td><td class="country"><span class="flag">🇪🇬</span>Egypt</td>
+      <td class="score">0.925</td></tr><tr data-country="tunisia" data-rank="102" data-score="0.924" data-code="TUN">
+      <td class="rank">102</td><td class="country"><span class="flag">🇹🇳</span>Tunisia</td>
+      <td class="score">0.924</td></tr><tr data-country="paraguay" data-rank="102" data-score="0.924" data-code="PRY">
+      <td class="rank">102</td><td class="country"><span class="flag">🇵🇾</span>Paraguay</td>
+      <td class="score">0.924</td></tr><tr data-country="namibia" data-rank="104" data-score="0.919" data-code="NAM">
+      <td class="rank">104</td><td class="country"><span class="flag">🇳🇦</span>Namibia</td>
+      <td class="score">0.919</td></tr><tr data-country="algeria" data-rank="105" data-score="0.917" data-code="DZA">
+      <td class="rank">105</td><td class="country"><span class="flag">🇩🇿</span>Algeria</td>
+      <td class="score">0.917</td></tr><tr data-country="mexico" data-rank="106" data-score="0.915" data-code="MEX">
+      <td class="rank">106</td><td class="country"><span class="flag">🇲🇽</span>Mexico</td>
+      <td class="score">0.915</td></tr><tr data-country="lebanon" data-rank="107" data-score="0.914" data-code="LBN">
+      <td class="rank">107</td><td class="country"><span class="flag">🇱🇧</span>Lebanon</td>
+      <td class="score">0.914 <span class="estimate" title="Estimated score">*</span></td></tr><tr data-country="ukraine" data-rank="108" data-score="0.913" data-code="UKR">
+      <td class="rank">108</td><td class="country"><span class="flag">🇺🇦</span>Ukraine</td>
+      <td class="score">0.913</td></tr><tr data-country="belize" data-rank="109" data-score="0.900" data-code="BLZ">
+      <td class="rank">109</td><td class="country"><span class="flag">🇧🇿</span>Belize</td>
+      <td class="score">0.900 <span class="estimate" title="Estimated score">*</span></td></tr><tr data-country="ecuador" data-rank="110" data-score="0.875" data-code="ECU">
+      <td class="rank">110</td><td class="country"><span class="flag">🇪🇨</span>Ecuador</td>
+      <td class="score">0.875</td></tr><tr data-country="morocco" data-rank="111" data-score="0.869" data-code="MAR">
+      <td class="rank">111</td><td class="country"><span class="flag">🇲🇦</span>Morocco</td>
+      <td class="score">0.869</td></tr><tr data-country="iran" data-rank="112" data-score="0.864" data-code="IRN">
+      <td class="rank">112</td><td class="country"><span class="flag">🇮🇷</span>Iran</td>
+      <td class="score">0.864</td></tr><tr data-country="philippines" data-rank="113" data-score="0.858" data-code="PHL">
+      <td class="rank">113</td><td class="country"><span class="flag">🇵🇭</span>Philippines</td>
+      <td class="score">0.858</td></tr><tr data-country="bolivia" data-rank="114" data-score="0.852" data-code="BOL">
+      <td class="rank">114</td><td class="country"><span class="flag">🇧🇴</span>Bolivia</td>
+      <td class="score">0.852</td></tr><tr data-country="vanuatu" data-rank="115" data-score="0.850" data-code="VUT">
+      <td class="rank">115</td><td class="country"><span class="flag">🇻🇺</span>Vanuatu</td>
+      <td class="score">0.850 <span class="estimate" title="Estimated score">*</span></td></tr><tr data-country="kyrgyzstan" data-rank="115" data-score="0.850" data-code="KGZ">
+      <td class="rank">115</td><td class="country"><span class="flag">🇰🇬</span>Kyrgyzstan</td>
+      <td class="score">0.850</td></tr><tr data-country="equatorial guinea" data-rank="115" data-score="0.850" data-code="GNQ">
+      <td class="rank">115</td><td class="country"><span class="flag">🇬🇶</span>Equatorial Guinea</td>
+      <td class="score">0.850</td></tr><tr data-country="ghana" data-rank="118" data-score="0.849" data-code="GHA">
+      <td class="rank">118</td><td class="country"><span class="flag">🇬🇭</span>Ghana</td>
+      <td class="score">0.849</td></tr><tr data-country="sao tome and principe" data-rank="119" data-score="0.848" data-code="STP">
+      <td class="rank">119</td><td class="country"><span class="flag">🇸🇹</span>Sao Tome and Principe</td>
+      <td class="score">0.848 <span class="estimate" title="Estimated score">*</span></td></tr><tr data-country="laos" data-rank="120" data-score="0.845" data-code="LAO">
+      <td class="rank">120</td><td class="country"><span class="flag">🇱🇦</span>Laos</td>
+      <td class="score">0.845</td></tr><tr data-country="timor-leste" data-rank="121" data-score="0.837" data-code="TLS">
+      <td class="rank">121</td><td class="country"><span class="flag">🇹🇱</span>Timor-Leste</td>
+      <td class="score">0.837</td></tr><tr data-country="el salvador" data-rank="122" data-score="0.835" data-code="SLV">
+      <td class="rank">122</td><td class="country"><span class="flag">🇸🇻</span>El Salvador</td>
+      <td class="score">0.835</td></tr><tr data-country="india" data-rank="123" data-score="0.829" data-code="IND">
+      <td class="rank">123</td><td class="country"><span class="flag">🇮🇳</span>India</td>
+      <td class="score">0.829</td></tr><tr data-country="rwanda" data-rank="124" data-score="0.827" data-code="RWA">
+      <td class="rank">124</td><td class="country"><span class="flag">🇷🇼</span>Rwanda</td>
+      <td class="score">0.827</td></tr><tr data-country="guatemala" data-rank="125" data-score="0.817" data-code="GTM">
+      <td class="rank">125</td><td class="country"><span class="flag">🇬🇹</span>Guatemala</td>
+      <td class="score">0.817</td></tr><tr data-country="côte d'ivoire" data-rank="126" data-score="0.809" data-code="CIV">
+      <td class="rank">126</td><td class="country"><span class="flag">🇨🇮</span>Côte d&#x27;Ivoire</td>
+      <td class="score">0.809</td></tr><tr data-country="eswatini" data-rank="127" data-score="0.797" data-code="SWZ">
+      <td class="rank">127</td><td class="country"><span class="flag">🇸🇿</span>Eswatini</td>
+      <td class="score">0.797</td></tr><tr data-country="libya" data-rank="128" data-score="0.789" data-code="LBY">
+      <td class="rank">128</td><td class="country"><span class="flag">🇱🇾</span>Libya</td>
+      <td class="score">0.789</td></tr><tr data-country="tajikistan" data-rank="129" data-score="0.788" data-code="TJK">
+      <td class="rank">129</td><td class="country"><span class="flag">🇹🇯</span>Tajikistan</td>
+      <td class="score">0.788</td></tr><tr data-country="angola" data-rank="130" data-score="0.782" data-code="AGO">
+      <td class="rank">130</td><td class="country"><span class="flag">🇦🇴</span>Angola</td>
+      <td class="score">0.782</td></tr><tr data-country="zambia" data-rank="131" data-score="0.775" data-code="ZMB">
+      <td class="rank">131</td><td class="country"><span class="flag">🇿🇲</span>Zambia</td>
+      <td class="score">0.775</td></tr><tr data-country="tanzania" data-rank="132" data-score="0.771" data-code="TZA">
+      <td class="rank">132</td><td class="country"><span class="flag">🇹🇿</span>Tanzania</td>
+      <td class="score">0.771</td></tr><tr data-country="nicaragua" data-rank="133" data-score="0.764" data-code="NIC">
+      <td class="rank">133</td><td class="country"><span class="flag">🇳🇮</span>Nicaragua</td>
+      <td class="score">0.764</td></tr><tr data-country="senegal" data-rank="134" data-score="0.762" data-code="SEN">
+      <td class="rank">134</td><td class="country"><span class="flag">🇸🇳</span>Senegal</td>
+      <td class="score">0.762</td></tr><tr data-country="honduras" data-rank="134" data-score="0.762" data-code="HND">
+      <td class="rank">134</td><td class="country"><span class="flag">🇭🇳</span>Honduras</td>
+      <td class="score">0.762</td></tr><tr data-country="bangladesh" data-rank="136" data-score="0.761" data-code="BGD">
+      <td class="rank">136</td><td class="country"><span class="flag">🇧🇩</span>Bangladesh</td>
+      <td class="score">0.761</td></tr><tr data-country="iraq" data-rank="137" data-score="0.760" data-code="IRQ">
+      <td class="rank">137</td><td class="country"><span class="flag">🇮🇶</span>Iraq</td>
+      <td class="score">0.760</td></tr><tr data-country="zimbabwe" data-rank="138" data-score="0.754" data-code="ZWE">
+      <td class="rank">138</td><td class="country"><span class="flag">🇿🇼</span>Zimbabwe</td>
+      <td class="score">0.754</td></tr><tr data-country="lesotho" data-rank="139" data-score="0.750" data-code="LSO">
+      <td class="rank">139</td><td class="country"><span class="flag">🇱🇸</span>Lesotho</td>
+      <td class="score">0.750</td></tr><tr data-country="nepal" data-rank="140" data-score="0.735" data-code="NPL">
+      <td class="rank">140</td><td class="country"><span class="flag">🇳🇵</span>Nepal</td>
+      <td class="score">0.735</td></tr><tr data-country="palestine, state of" data-rank="140" data-score="0.735" data-code="PSE">
+      <td class="rank">140</td><td class="country"><span class="flag">🇵🇸</span>Palestine, State of</td>
+      <td class="score">0.735 <span class="estimate" title="Estimated score">*</span></td></tr><tr data-country="djibouti" data-rank="142" data-score="0.733" data-code="DJI">
+      <td class="rank">142</td><td class="country"><span class="flag">🇩🇯</span>Djibouti</td>
+      <td class="score">0.733</td></tr><tr data-country="kenya" data-rank="143" data-score="0.729" data-code="KEN">
+      <td class="rank">143</td><td class="country"><span class="flag">🇰🇪</span>Kenya</td>
+      <td class="score">0.729</td></tr><tr data-country="gambia" data-rank="143" data-score="0.729" data-code="GMB">
+      <td class="rank">143</td><td class="country"><span class="flag">🇬🇲</span>Gambia</td>
+      <td class="score">0.729</td></tr><tr data-country="congo" data-rank="145" data-score="0.720" data-code="COG">
+      <td class="rank">145</td><td class="country"><span class="flag">🇨🇬</span>Congo</td>
+      <td class="score">0.720</td></tr><tr data-country="venezuela" data-rank="146" data-score="0.717" data-code="VEN">
+      <td class="rank">146</td><td class="country"><span class="flag">🇻🇪</span>Venezuela</td>
+      <td class="score">0.717</td></tr><tr data-country="mauritania" data-rank="147" data-score="0.716" data-code="MRT">
+      <td class="rank">147</td><td class="country"><span class="flag">🇲🇷</span>Mauritania</td>
+      <td class="score">0.716</td></tr><tr data-country="cambodia" data-rank="147" data-score="0.716" data-code="KHM">
+      <td class="rank">147</td><td class="country"><span class="flag">🇰🇭</span>Cambodia</td>
+      <td class="score">0.716</td></tr><tr data-country="malawi" data-rank="149" data-score="0.702" data-code="MWI">
+      <td class="rank">149</td><td class="country"><span class="flag">🇲🇼</span>Malawi</td>
+      <td class="score">0.702</td></tr><tr data-country="benin" data-rank="150" data-score="0.691" data-code="BEN">
+      <td class="rank">150</td><td class="country"><span class="flag">🇧🇯</span>Benin</td>
+      <td class="score">0.691</td></tr><tr data-country="togo" data-rank="151" data-score="0.689" data-code="TGO">
+      <td class="rank">151</td><td class="country"><span class="flag">🇹🇬</span>Togo</td>
+      <td class="score">0.689</td></tr><tr data-country="papua new guinea" data-rank="152" data-score="0.685" data-code="PNG">
+      <td class="rank">152</td><td class="country"><span class="flag">🇵🇬</span>Papua New Guinea</td>
+      <td class="score">0.685</td></tr><tr data-country="madagascar" data-rank="153" data-score="0.678" data-code="MDG">
+      <td class="rank">153</td><td class="country"><span class="flag">🇲🇬</span>Madagascar</td>
+      <td class="score">0.678</td></tr><tr data-country="uganda" data-rank="154" data-score="0.674" data-code="UGA">
+      <td class="rank">154</td><td class="country"><span class="flag">🇺🇬</span>Uganda</td>
+      <td class="score">0.674</td></tr><tr data-country="cameroon" data-rank="155" data-score="0.672" data-code="CMR">
+      <td class="rank">155</td><td class="country"><span class="flag">🇨🇲</span>Cameroon</td>
+      <td class="score">0.672</td></tr><tr data-country="sierra leone" data-rank="156" data-score="0.670" data-code="SLE">
+      <td class="rank">156</td><td class="country"><span class="flag">🇸🇱</span>Sierra Leone</td>
+      <td class="score">0.670</td></tr><tr data-country="nigeria" data-rank="157" data-score="0.667" data-code="NGA">
+      <td class="rank">157</td><td class="country"><span class="flag">🇳🇬</span>Nigeria</td>
+      <td class="score">0.667</td></tr><tr data-country="liberia" data-rank="158" data-score="0.654" data-code="LBR">
+      <td class="rank">158</td><td class="country"><span class="flag">🇱🇷</span>Liberia</td>
+      <td class="score">0.654</td></tr><tr data-country="ethiopia" data-rank="159" data-score="0.652" data-code="ETH">
+      <td class="rank">159</td><td class="country"><span class="flag">🇪🇹</span>Ethiopia</td>
+      <td class="score">0.652</td></tr><tr data-country="pakistan" data-rank="160" data-score="0.639" data-code="PAK">
+      <td class="rank">160</td><td class="country"><span class="flag">🇵🇰</span>Pakistan</td>
+      <td class="score">0.639</td></tr><tr data-country="guinea-bissau" data-rank="161" data-score="0.623" data-code="GNB">
+      <td class="rank">161</td><td class="country"><span class="flag">🇬🇼</span>Guinea-Bissau</td>
+      <td class="score">0.623</td></tr><tr data-country="myanmar" data-rank="161" data-score="0.623" data-code="MMR">
+      <td class="rank">161</td><td class="country"><span class="flag">🇲🇲</span>Myanmar</td>
+      <td class="score">0.623</td></tr><tr data-country="guinea" data-rank="163" data-score="0.619" data-code="GIN">
+      <td class="rank">163</td><td class="country"><span class="flag">🇬🇳</span>Guinea</td>
+      <td class="score">0.619</td></tr><tr data-country="syria" data-rank="164" data-score="0.613" data-code="SYR">
+      <td class="rank">164</td><td class="country"><span class="flag">🇸🇾</span>Syria</td>
+      <td class="score">0.613 <span class="estimate" title="Estimated score">*</span></td></tr><tr data-country="burkina faso" data-rank="165" data-score="0.601" data-code="BFA">
+      <td class="rank">165</td><td class="country"><span class="flag">🇧🇫</span>Burkina Faso</td>
+      <td class="score">0.601</td></tr><tr data-country="congo, the democratic republic of the" data-rank="166" data-score="0.587" data-code="COD">
+      <td class="rank">166</td><td class="country"><span class="flag">🇨🇩</span>Congo, The Democratic Republic of the</td>
+      <td class="score">0.587</td></tr><tr data-country="mozambique" data-rank="167" data-score="0.586" data-code="MOZ">
+      <td class="rank">167</td><td class="country"><span class="flag">🇲🇿</span>Mozambique</td>
+      <td class="score">0.586</td></tr><tr data-country="haiti" data-rank="168" data-score="0.563" data-code="HTI">
+      <td class="rank">168</td><td class="country"><span class="flag">🇭🇹</span>Haiti</td>
+      <td class="score">0.563</td></tr><tr data-country="burundi" data-rank="169" data-score="0.555" data-code="BDI">
+      <td class="rank">169</td><td class="country"><span class="flag">🇧🇮</span>Burundi</td>
+      <td class="score">0.555</td></tr><tr data-country="yemen" data-rank="170" data-score="0.543" data-code="YEM">
+      <td class="rank">170</td><td class="country"><span class="flag">🇾🇪</span>Yemen</td>
+      <td class="score">0.543</td></tr><tr data-country="niger" data-rank="171" data-score="0.538" data-code="NER">
+      <td class="rank">171</td><td class="country"><span class="flag">🇳🇪</span>Niger</td>
+      <td class="score">0.538</td></tr><tr data-country="mali" data-rank="172" data-score="0.529" data-code="MLI">
+      <td class="rank">172</td><td class="country"><span class="flag">🇲🇱</span>Mali</td>
+      <td class="score">0.529</td></tr><tr data-country="central african republic" data-rank="173" data-score="0.523" data-code="CAF">
+      <td class="rank">173</td><td class="country"><span class="flag">🇨🇫</span>Central African Republic</td>
+      <td class="score">0.523</td></tr><tr data-country="sudan" data-rank="174" data-score="0.516" data-code="SDN">
+      <td class="rank">174</td><td class="country"><span class="flag">🇸🇩</span>Sudan</td>
+      <td class="score">0.516</td></tr><tr data-country="chad" data-rank="175" data-score="0.497" data-code="TCD">
+      <td class="rank">175</td><td class="country"><span class="flag">🇹🇩</span>Chad</td>
+      <td class="score">0.497</td></tr><tr data-country="south sudan" data-rank="176" data-score="0.453" data-code="SSD">
+      <td class="rank">176</td><td class="country"><span class="flag">🇸🇸</span>South Sudan</td>
+      <td class="score">0.453</td></tr><tr data-country="somalia" data-rank="177" data-score="0.427" data-code="SOM">
+      <td class="rank">177</td><td class="country"><span class="flag">🇸🇴</span>Somalia</td>
+      <td class="score">0.427</td></tr></tbody></table>
+</div>
+<p class="muted" id="result-count">Showing 177 of 177 entries.</p>
+</section>
+<section id="methodology">
+<h2>📖 Methodology</h2>
+<p>The GWbI combines five normalized components. Each component is divided by its reference value, and the resulting values are averaged to calculate the overall score.</p>
+<div class="formula">GWbI = 
+  <div>
+  \[
+  \mathrm{GWbI} =
+  \frac{
+  \left(
+  \frac{\mathrm{LE}}{73.8}
+  +
+  \frac{\mathrm{GDP}_{\mathrm{PPP}}}{24\,000}
+  +
+  \frac{2.09}{\mathrm{GPI}}
+  +
+  \frac{\mathrm{CPI}}{42}
+  +
+  \mathrm{SCFL}
+  \right)}{5}
+  \]
+</div>
+<small>GPI is inverted because a lower Global Peace Index score represents greater peacefulness.</small></div>
+<h3>SCFL (System capacity to foster literacy)</h3>
+<p>SCFL combines literacy, mean years of schooling and, where available, PISA performance.</p>
+<div class="formula">With PISA: 
+  <div>
+      \[
+  \mathrm{SCFL} =
+  \frac{
+  \left(
+  \frac{\mathrm{Literacy rate}}{87%}
+  +
+  \frac{\mathrm{Mean years of schooling}}{8.7}
+  +
+  \frac{PISA (average of all 3)}{\mathrm{477}}
+  \right)}{3}
+  \]
+  </div>
+</div>
+<div class="formula">Without PISA: 
+  <div>
+      \[
+  \mathrm{SCFL} =
+  \frac{
+  \left(
+  \frac{\mathrm{Literacy rate}}{87%}
+  +
+  \frac{\mathrm{Mean years of schooling}}{8.7}
+  \right)}{2}
+  \]
+  </div>
+  </div>
+
+<h3>Indicators and reference values</h3>
+<table class="indicators"><thead><tr><th>Indicator</th><th>Reference value</th><th>What it represents</th></tr></thead><tbody>
+<tr><td>❤️ Life expectancy</td><td>73.8 years</td><td>Average lifespan of the population.</td></tr>
+<tr><td>💰 GDP per capita (PPP)</td><td>24,000 USD</td><td>Purchasing power and economic prosperity.</td></tr>
+<tr><td>🕊️ Global Peace Index</td><td>2.09</td><td>Peace and safety; lower values are better.</td></tr>
+<tr><td>🏛️ Corruption Perceptions Index</td><td>42</td><td>Perceived public-sector corruption; higher values are better.</td></tr>
+<tr><td>🎓 SCFL</td><td>Composite</td><td>Literacy, schooling and PISA performance where available.</td></tr>
+</tbody></table>
+<div class="note"><strong>Estimates:</strong> Asterisks in the ranking mark estimated scores. Reference values are approximate global averages used for normalization. The methodology and reference values may be revised in future editions.</div>
+</section>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script>
+const entries = [{"code": "SG", "flag": "🇸🇬", "name": "Singapore", "score": 2.637, "estimated": false, "alpha3": "SGP"}, {"code": "LU", "flag": "🇱🇺", "name": "Luxembourg", "score": 2.413, "estimated": true, "alpha3": "LUX"}, {"code": "IE", "flag": "🇮🇪", "name": "Ireland", "score": 2.373, "estimated": false, "alpha3": "IRL"}, {"code": "NO", "flag": "🇳🇴", "name": "Norway", "score": 2.07, "estimated": false, "alpha3": "NOR"}, {"code": "CH", "flag": "🇨🇭", "name": "Switzerland", "score": 2.059, "estimated": false, "alpha3": "CHE"}, {"code": "DK", "flag": "🇩🇰", "name": "Denmark", "score": 1.941, "estimated": false, "alpha3": "DNK"}, {"code": "TW", "flag": "🇹🇼", "name": "Taiwan", "score": 1.894, "estimated": false, "alpha3": "TWN"}, {"code": "IS", "flag": "🇮🇸", "name": "Iceland", "score": 1.888, "estimated": false, "alpha3": "ISL"}, {"code": "NL", "flag": "🇳🇱", "name": "Netherlands", "score": 1.836, "estimated": false, "alpha3": "NLD"}, {"code": "QA", "flag": "🇶🇦", "name": "Qatar", "score": 1.828, "estimated": false, "alpha3": "QAT"}, {"code": "BN", "flag": "🇧🇳", "name": "Brunei Darussalam", "score": 1.777, "estimated": true, "alpha3": "BRN"}, {"code": "FI", "flag": "🇫🇮", "name": "Finland", "score": 1.754, "estimated": false, "alpha3": "FIN"}, {"code": "DE", "flag": "🇩🇪", "name": "Germany", "score": 1.748, "estimated": false, "alpha3": "DEU"}, {"code": "SE", "flag": "🇸🇪", "name": "Sweden", "score": 1.743, "estimated": false, "alpha3": "SWE"}, {"code": "AT", "flag": "🇦🇹", "name": "Austria", "score": 1.74, "estimated": false, "alpha3": "AUT"}, {"code": "US", "flag": "🇺🇸", "name": "United States", "score": 1.729, "estimated": false, "alpha3": "USA"}, {"code": "AU", "flag": "🇦🇺", "name": "Australia", "score": 1.72, "estimated": false, "alpha3": "AUS"}, {"code": "BE", "flag": "🇧🇪", "name": "Belgium", "score": 1.71, "estimated": false, "alpha3": "BEL"}, {"code": "AE", "flag": "🇦🇪", "name": "United Arab Emirates", "score": 1.706, "estimated": false, "alpha3": "ARE"}, {"code": "CA", "flag": "🇨🇦", "name": "Canada", "score": 1.694, "estimated": false, "alpha3": "CAN"}, {"code": "NZ", "flag": "🇳🇿", "name": "New Zealand", "score": 1.652, "estimated": false, "alpha3": "NZL"}, {"code": "GB", "flag": "🇬🇧", "name": "United Kingdom", "score": 1.616, "estimated": false, "alpha3": "GBR"}, {"code": "GY", "flag": "🇬🇾", "name": "Guyana", "score": 1.608, "estimated": false, "alpha3": "GUY"}, {"code": "JP", "flag": "🇯🇵", "name": "Japan", "score": 1.593, "estimated": false, "alpha3": "JPN"}, {"code": "MT", "flag": "🇲🇹", "name": "Malta", "score": 1.588, "estimated": true, "alpha3": "MLT"}, {"code": "KR", "flag": "🇰🇷", "name": "South Korea", "score": 1.587, "estimated": false, "alpha3": "KOR"}, {"code": "SI", "flag": "🇸🇮", "name": "Slovenia", "score": 1.563, "estimated": false, "alpha3": "SVN"}, {"code": "CZ", "flag": "🇨🇿", "name": "Czechia", "score": 1.55, "estimated": false, "alpha3": "CZE"}, {"code": "FR", "flag": "🇫🇷", "name": "France", "score": 1.547, "estimated": false, "alpha3": "FRA"}, {"code": "EE", "flag": "🇪🇪", "name": "Estonia", "score": 1.534, "estimated": false, "alpha3": "EST"}, {"code": "LT", "flag": "🇱🇹", "name": "Lithuania", "score": 1.532, "estimated": false, "alpha3": "LTU"}, {"code": "SA", "flag": "🇸🇦", "name": "Saudi Arabia", "score": 1.527, "estimated": false, "alpha3": "SAU"}, {"code": "IT", "flag": "🇮🇹", "name": "Italy", "score": 1.502, "estimated": false, "alpha3": "ITA"}, {"code": "CY", "flag": "🇨🇾", "name": "Cyprus", "score": 1.494, "estimated": false, "alpha3": "CYP"}, {"code": "PL", "flag": "🇵🇱", "name": "Poland", "score": 1.467, "estimated": false, "alpha3": "POL"}, {"code": "ES", "flag": "🇪🇸", "name": "Spain", "score": 1.466, "estimated": false, "alpha3": "ESP"}, {"code": "PT", "flag": "🇵🇹", "name": "Portugal", "score": 1.439, "estimated": false, "alpha3": "PRT"}, {"code": "BH", "flag": "🇧🇭", "name": "Bahrain", "score": 1.427, "estimated": false, "alpha3": "BHR"}, {"code": "BS", "flag": "🇧🇸", "name": "Bahamas", "score": 1.406, "estimated": true, "alpha3": "BHS"}, {"code": "IL", "flag": "🇮🇱", "name": "Israel", "score": 1.394, "estimated": false, "alpha3": "ISR"}, {"code": "HR", "flag": "🇭🇷", "name": "Croatia", "score": 1.384, "estimated": false, "alpha3": "HRV"}, {"code": "LV", "flag": "🇱🇻", "name": "Latvia", "score": 1.383, "estimated": false, "alpha3": "LVA"}, {"code": "SK", "flag": "🇸🇰", "name": "Slovakia", "score": 1.35, "estimated": false, "alpha3": "SVK"}, {"code": "MY", "flag": "🇲🇾", "name": "Malaysia", "score": 1.343, "estimated": false, "alpha3": "MYS"}, {"code": "UY", "flag": "🇺🇾", "name": "Uruguay", "score": 1.34, "estimated": false, "alpha3": "URY"}, {"code": "HU", "flag": "🇭🇺", "name": "Hungary", "score": 1.333, "estimated": false, "alpha3": "HUN"}, {"code": "OM", "flag": "🇴🇲", "name": "Oman", "score": 1.324, "estimated": false, "alpha3": "OMN"}, {"code": "SC", "flag": "🇸🇨", "name": "Seychelles", "score": 1.319, "estimated": true, "alpha3": "SYC"}, {"code": "GR", "flag": "🇬🇷", "name": "Greece", "score": 1.308, "estimated": false, "alpha3": "GRC"}, {"code": "RO", "flag": "🇷🇴", "name": "Romania", "score": 1.291, "estimated": false, "alpha3": "ROU"}, {"code": "CL", "flag": "🇨🇱", "name": "Chile", "score": 1.279, "estimated": false, "alpha3": "CHL"}, {"code": "KW", "flag": "🇰🇼", "name": "Kuwait", "score": 1.255, "estimated": false, "alpha3": "KWT"}, {"code": "KZ", "flag": "🇰🇿", "name": "Kazakhstan", "score": 1.252, "estimated": false, "alpha3": "KAZ"}, {"code": "BG", "flag": "🇧🇬", "name": "Bulgaria", "score": 1.245, "estimated": false, "alpha3": "BGR"}, {"code": "BB", "flag": "🇧🇧", "name": "Barbados", "score": 1.226, "estimated": true, "alpha3": "BRB"}, {"code": "ME", "flag": "🇲🇪", "name": "Montenegro", "score": 1.216, "estimated": false, "alpha3": "MNE"}, {"code": "PA", "flag": "🇵🇦", "name": "Panama", "score": 1.213, "estimated": false, "alpha3": "PAN"}, {"code": "MU", "flag": "🇲🇺", "name": "Mauritius", "score": 1.197, "estimated": false, "alpha3": "MUS"}, {"code": "CR", "flag": "🇨🇷", "name": "Costa Rica", "score": 1.197, "estimated": false, "alpha3": "CRI"}, {"code": "CU", "flag": "🇨🇺", "name": "Cuba", "score": 1.168, "estimated": true, "alpha3": "CUB"}, {"code": "LC", "flag": "🇱🇨", "name": "Saint Lucia", "score": 1.159, "estimated": true, "alpha3": "LCA"}, {"code": "VC", "flag": "🇻🇨", "name": "Saint Vincent and the Grenadines", "score": 1.157, "estimated": true, "alpha3": "VCT"}, {"code": "TT", "flag": "🇹🇹", "name": "Trinidad and Tobago", "score": 1.152, "estimated": false, "alpha3": "TTO"}, {"code": "GE", "flag": "🇬🇪", "name": "Georgia", "score": 1.146, "estimated": false, "alpha3": "GEO"}, {"code": "MV", "flag": "🇲🇻", "name": "Maldives", "score": 1.133, "estimated": true, "alpha3": "MDV"}, {"code": "RU", "flag": "🇷🇺", "name": "Russian Federation", "score": 1.125, "estimated": false, "alpha3": "RUS"}, {"code": "BT", "flag": "🇧🇹", "name": "Bhutan", "score": 1.121, "estimated": false, "alpha3": "BTN"}, {"code": "GD", "flag": "🇬🇩", "name": "Grenada", "score": 1.121, "estimated": true, "alpha3": "GRD"}, {"code": "TR", "flag": "🇹🇷", "name": "Türkiye", "score": 1.119, "estimated": false, "alpha3": "TUR"}, {"code": "DM", "flag": "🇩🇲", "name": "Dominica", "score": 1.109, "estimated": true, "alpha3": "DMA"}, {"code": "MK", "flag": "🇲🇰", "name": "North Macedonia", "score": 1.107, "estimated": false, "alpha3": "MKD"}, {"code": "RS", "flag": "🇷🇸", "name": "Serbia", "score": 1.102, "estimated": false, "alpha3": "SRB"}, {"code": "BW", "flag": "🇧🇼", "name": "Botswana", "score": 1.101, "estimated": false, "alpha3": "BWA"}, {"code": "AL", "flag": "🇦🇱", "name": "Albania", "score": 1.098, "estimated": false, "alpha3": "ALB"}, {"code": "BY", "flag": "🇧🇾", "name": "Belarus", "score": 1.096, "estimated": false, "alpha3": "BLR"}, {"code": "AM", "flag": "🇦🇲", "name": "Armenia", "score": 1.093, "estimated": false, "alpha3": "ARM"}, {"code": "AR", "flag": "🇦🇷", "name": "Argentina", "score": 1.089, "estimated": false, "alpha3": "ARG"}, {"code": "CN", "flag": "🇨🇳", "name": "China", "score": 1.088, "estimated": false, "alpha3": "CHN"}, {"code": "FJ", "flag": "🇫🇯", "name": "Fiji", "score": 1.056, "estimated": true, "alpha3": "FJI"}, {"code": "BA", "flag": "🇧🇦", "name": "Bosnia and Herzegovina", "score": 1.048, "estimated": false, "alpha3": "BIH"}, {"code": "DO", "flag": "🇩🇴", "name": "Dominican Republic", "score": 1.047, "estimated": false, "alpha3": "DOM"}, {"code": "XK", "flag": "🇽🇰", "name": "Kosovo", "score": 1.033, "estimated": false, "alpha3": "XKO"}, {"code": "MD", "flag": "🇲🇩", "name": "Moldova", "score": 1.023, "estimated": false, "alpha3": "MDA"}, {"code": "CV", "flag": "🇨🇻", "name": "Cabo Verde", "score": 1.012, "estimated": true, "alpha3": "CPV"}, {"code": "VN", "flag": "🇻🇳", "name": "Vietnam", "score": 1.008, "estimated": false, "alpha3": "VNM"}, {"code": "SR", "flag": "🇸🇷", "name": "Suriname", "score": 0.996, "estimated": true, "alpha3": "SUR"}, {"code": "TH", "flag": "🇹🇭", "name": "Thailand", "score": 0.996, "estimated": false, "alpha3": "THA"}, {"code": "JO", "flag": "🇯🇴", "name": "Jordan", "score": 0.987, "estimated": false, "alpha3": "JOR"}, {"code": "MN", "flag": "🇲🇳", "name": "Mongolia", "score": 0.983, "estimated": false, "alpha3": "MNG"}, {"code": "AZ", "flag": "🇦🇿", "name": "Azerbaijan", "score": 0.982, "estimated": false, "alpha3": "AZE"}, {"code": "LK", "flag": "🇱🇰", "name": "Sri Lanka", "score": 0.979, "estimated": false, "alpha3": "LKA"}, {"code": "UZ", "flag": "🇺🇿", "name": "Uzbekistan", "score": 0.959, "estimated": false, "alpha3": "UZB"}, {"code": "JM", "flag": "🇯🇲", "name": "Jamaica", "score": 0.957, "estimated": false, "alpha3": "JAM"}, {"code": "GA", "flag": "🇬🇦", "name": "Gabon", "score": 0.952, "estimated": false, "alpha3": "GAB"}, {"code": "BR", "flag": "🇧🇷", "name": "Brazil", "score": 0.949, "estimated": false, "alpha3": "BRA"}, {"code": "ZA", "flag": "🇿🇦", "name": "South Africa", "score": 0.94, "estimated": false, "alpha3": "ZAF"}, {"code": "TM", "flag": "🇹🇲", "name": "Turkmenistan", "score": 0.939, "estimated": false, "alpha3": "TKM"}, {"code": "CO", "flag": "🇨🇴", "name": "Colombia", "score": 0.936, "estimated": false, "alpha3": "COL"}, {"code": "PE", "flag": "🇵🇪", "name": "Peru", "score": 0.926, "estimated": false, "alpha3": "PER"}, {"code": "ID", "flag": "🇮🇩", "name": "Indonesia", "score": 0.925, "estimated": false, "alpha3": "IDN"}, {"code": "EG", "flag": "🇪🇬", "name": "Egypt", "score": 0.925, "estimated": false, "alpha3": "EGY"}, {"code": "TN", "flag": "🇹🇳", "name": "Tunisia", "score": 0.924, "estimated": false, "alpha3": "TUN"}, {"code": "PY", "flag": "🇵🇾", "name": "Paraguay", "score": 0.924, "estimated": false, "alpha3": "PRY"}, {"code": "NA", "flag": "🇳🇦", "name": "Namibia", "score": 0.919, "estimated": false, "alpha3": "NAM"}, {"code": "DZ", "flag": "🇩🇿", "name": "Algeria", "score": 0.917, "estimated": false, "alpha3": "DZA"}, {"code": "MX", "flag": "🇲🇽", "name": "Mexico", "score": 0.915, "estimated": false, "alpha3": "MEX"}, {"code": "LB", "flag": "🇱🇧", "name": "Lebanon", "score": 0.914, "estimated": true, "alpha3": "LBN"}, {"code": "UA", "flag": "🇺🇦", "name": "Ukraine", "score": 0.913, "estimated": false, "alpha3": "UKR"}, {"code": "BZ", "flag": "🇧🇿", "name": "Belize", "score": 0.9, "estimated": true, "alpha3": "BLZ"}, {"code": "EC", "flag": "🇪🇨", "name": "Ecuador", "score": 0.875, "estimated": false, "alpha3": "ECU"}, {"code": "MA", "flag": "🇲🇦", "name": "Morocco", "score": 0.869, "estimated": false, "alpha3": "MAR"}, {"code": "IR", "flag": "🇮🇷", "name": "Iran", "score": 0.864, "estimated": false, "alpha3": "IRN"}, {"code": "PH", "flag": "🇵🇭", "name": "Philippines", "score": 0.858, "estimated": false, "alpha3": "PHL"}, {"code": "BO", "flag": "🇧🇴", "name": "Bolivia", "score": 0.852, "estimated": false, "alpha3": "BOL"}, {"code": "VU", "flag": "🇻🇺", "name": "Vanuatu", "score": 0.85, "estimated": true, "alpha3": "VUT"}, {"code": "KG", "flag": "🇰🇬", "name": "Kyrgyzstan", "score": 0.85, "estimated": false, "alpha3": "KGZ"}, {"code": "GQ", "flag": "🇬🇶", "name": "Equatorial Guinea", "score": 0.85, "estimated": false, "alpha3": "GNQ"}, {"code": "GH", "flag": "🇬🇭", "name": "Ghana", "score": 0.849, "estimated": false, "alpha3": "GHA"}, {"code": "ST", "flag": "🇸🇹", "name": "Sao Tome and Principe", "score": 0.848, "estimated": true, "alpha3": "STP"}, {"code": "LA", "flag": "🇱🇦", "name": "Laos", "score": 0.845, "estimated": false, "alpha3": "LAO"}, {"code": "TL", "flag": "🇹🇱", "name": "Timor-Leste", "score": 0.837, "estimated": false, "alpha3": "TLS"}, {"code": "SV", "flag": "🇸🇻", "name": "El Salvador", "score": 0.835, "estimated": false, "alpha3": "SLV"}, {"code": "IN", "flag": "🇮🇳", "name": "India", "score": 0.829, "estimated": false, "alpha3": "IND"}, {"code": "RW", "flag": "🇷🇼", "name": "Rwanda", "score": 0.827, "estimated": false, "alpha3": "RWA"}, {"code": "GT", "flag": "🇬🇹", "name": "Guatemala", "score": 0.817, "estimated": false, "alpha3": "GTM"}, {"code": "CI", "flag": "🇨🇮", "name": "Côte d'Ivoire", "score": 0.809, "estimated": false, "alpha3": "CIV"}, {"code": "SZ", "flag": "🇸🇿", "name": "Eswatini", "score": 0.797, "estimated": false, "alpha3": "SWZ"}, {"code": "LY", "flag": "🇱🇾", "name": "Libya", "score": 0.789, "estimated": false, "alpha3": "LBY"}, {"code": "TJ", "flag": "🇹🇯", "name": "Tajikistan", "score": 0.788, "estimated": false, "alpha3": "TJK"}, {"code": "AO", "flag": "🇦🇴", "name": "Angola", "score": 0.782, "estimated": false, "alpha3": "AGO"}, {"code": "ZM", "flag": "🇿🇲", "name": "Zambia", "score": 0.775, "estimated": false, "alpha3": "ZMB"}, {"code": "TZ", "flag": "🇹🇿", "name": "Tanzania", "score": 0.771, "estimated": false, "alpha3": "TZA"}, {"code": "NI", "flag": "🇳🇮", "name": "Nicaragua", "score": 0.764, "estimated": false, "alpha3": "NIC"}, {"code": "SN", "flag": "🇸🇳", "name": "Senegal", "score": 0.762, "estimated": false, "alpha3": "SEN"}, {"code": "HN", "flag": "🇭🇳", "name": "Honduras", "score": 0.762, "estimated": false, "alpha3": "HND"}, {"code": "BD", "flag": "🇧🇩", "name": "Bangladesh", "score": 0.761, "estimated": false, "alpha3": "BGD"}, {"code": "IQ", "flag": "🇮🇶", "name": "Iraq", "score": 0.76, "estimated": false, "alpha3": "IRQ"}, {"code": "ZW", "flag": "🇿🇼", "name": "Zimbabwe", "score": 0.754, "estimated": false, "alpha3": "ZWE"}, {"code": "LS", "flag": "🇱🇸", "name": "Lesotho", "score": 0.75, "estimated": false, "alpha3": "LSO"}, {"code": "NP", "flag": "🇳🇵", "name": "Nepal", "score": 0.735, "estimated": false, "alpha3": "NPL"}, {"code": "PS", "flag": "🇵🇸", "name": "Palestine, State of", "score": 0.735, "estimated": true, "alpha3": "PSE"}, {"code": "DJ", "flag": "🇩🇯", "name": "Djibouti", "score": 0.733, "estimated": false, "alpha3": "DJI"}, {"code": "KE", "flag": "🇰🇪", "name": "Kenya", "score": 0.729, "estimated": false, "alpha3": "KEN"}, {"code": "GM", "flag": "🇬🇲", "name": "Gambia", "score": 0.729, "estimated": false, "alpha3": "GMB"}, {"code": "CG", "flag": "🇨🇬", "name": "Congo", "score": 0.72, "estimated": false, "alpha3": "COG"}, {"code": "VE", "flag": "🇻🇪", "name": "Venezuela", "score": 0.717, "estimated": false, "alpha3": "VEN"}, {"code": "MR", "flag": "🇲🇷", "name": "Mauritania", "score": 0.716, "estimated": false, "alpha3": "MRT"}, {"code": "KH", "flag": "🇰🇭", "name": "Cambodia", "score": 0.716, "estimated": false, "alpha3": "KHM"}, {"code": "MW", "flag": "🇲🇼", "name": "Malawi", "score": 0.702, "estimated": false, "alpha3": "MWI"}, {"code": "BJ", "flag": "🇧🇯", "name": "Benin", "score": 0.691, "estimated": false, "alpha3": "BEN"}, {"code": "TG", "flag": "🇹🇬", "name": "Togo", "score": 0.689, "estimated": false, "alpha3": "TGO"}, {"code": "PG", "flag": "🇵🇬", "name": "Papua New Guinea", "score": 0.685, "estimated": false, "alpha3": "PNG"}, {"code": "MG", "flag": "🇲🇬", "name": "Madagascar", "score": 0.678, "estimated": false, "alpha3": "MDG"}, {"code": "UG", "flag": "🇺🇬", "name": "Uganda", "score": 0.674, "estimated": false, "alpha3": "UGA"}, {"code": "CM", "flag": "🇨🇲", "name": "Cameroon", "score": 0.672, "estimated": false, "alpha3": "CMR"}, {"code": "SL", "flag": "🇸🇱", "name": "Sierra Leone", "score": 0.67, "estimated": false, "alpha3": "SLE"}, {"code": "NG", "flag": "🇳🇬", "name": "Nigeria", "score": 0.667, "estimated": false, "alpha3": "NGA"}, {"code": "LR", "flag": "🇱🇷", "name": "Liberia", "score": 0.654, "estimated": false, "alpha3": "LBR"}, {"code": "ET", "flag": "🇪🇹", "name": "Ethiopia", "score": 0.652, "estimated": false, "alpha3": "ETH"}, {"code": "PK", "flag": "🇵🇰", "name": "Pakistan", "score": 0.639, "estimated": false, "alpha3": "PAK"}, {"code": "GW", "flag": "🇬🇼", "name": "Guinea-Bissau", "score": 0.623, "estimated": false, "alpha3": "GNB"}, {"code": "MM", "flag": "🇲🇲", "name": "Myanmar", "score": 0.623, "estimated": false, "alpha3": "MMR"}, {"code": "GN", "flag": "🇬🇳", "name": "Guinea", "score": 0.619, "estimated": false, "alpha3": "GIN"}, {"code": "SY", "flag": "🇸🇾", "name": "Syria", "score": 0.613, "estimated": true, "alpha3": "SYR"}, {"code": "BF", "flag": "🇧🇫", "name": "Burkina Faso", "score": 0.601, "estimated": false, "alpha3": "BFA"}, {"code": "CD", "flag": "🇨🇩", "name": "Congo, The Democratic Republic of the", "score": 0.587, "estimated": false, "alpha3": "COD"}, {"code": "MZ", "flag": "🇲🇿", "name": "Mozambique", "score": 0.586, "estimated": false, "alpha3": "MOZ"}, {"code": "HT", "flag": "🇭🇹", "name": "Haiti", "score": 0.563, "estimated": false, "alpha3": "HTI"}, {"code": "BI", "flag": "🇧🇮", "name": "Burundi", "score": 0.555, "estimated": false, "alpha3": "BDI"}, {"code": "YE", "flag": "🇾🇪", "name": "Yemen", "score": 0.543, "estimated": false, "alpha3": "YEM"}, {"code": "NE", "flag": "🇳🇪", "name": "Niger", "score": 0.538, "estimated": false, "alpha3": "NER"}, {"code": "ML", "flag": "🇲🇱", "name": "Mali", "score": 0.529, "estimated": false, "alpha3": "MLI"}, {"code": "CF", "flag": "🇨🇫", "name": "Central African Republic", "score": 0.523, "estimated": false, "alpha3": "CAF"}, {"code": "SD", "flag": "🇸🇩", "name": "Sudan", "score": 0.516, "estimated": false, "alpha3": "SDN"}, {"code": "TD", "flag": "🇹🇩", "name": "Chad", "score": 0.497, "estimated": false, "alpha3": "TCD"}, {"code": "SS", "flag": "🇸🇸", "name": "South Sudan", "score": 0.453, "estimated": false, "alpha3": "SSD"}, {"code": "SO", "flag": "🇸🇴", "name": "Somalia", "score": 0.427, "estimated": false, "alpha3": "SOM"}];
+const byCode = new Map(entries.map(d => [d.alpha3, d]));
+const colour = d3.scaleSequential().domain([0.5,2.0]).clamp(true)
+  .interpolator(d3.interpolateRgbBasis(['#e94b5a','#f28a45','#f0d34f','#65b96d','#399cbd','#5264c9','#9252bd']));
+function scoreColour(score) { return score > 2 ? '#7541b8' : colour(score); }
+const svg = d3.select('#world-map'), width=960, height=470;
+const projection = d3.geoNaturalEarth1().fitExtent([[8,8],[width-8,height-8]], {type:'Sphere'});
+const path = d3.geoPath(projection);
+d3.json('https://raw.githubusercontent.com/datasets/geo-countries/master/data/countries.geojson')
+.then(geo => {
+  const features = geo.features || [];
+  let matched = 0;
+  svg.append('path').datum({type:'Sphere'}).attr('d',path).attr('fill','#eaf2fb');
+  svg.append('g').selectAll('path').data(features).join('path')
+    .attr('class','country-shape').attr('d',path)
+    .attr('fill', d => {
+      const p=d.properties||{};
+      const code=p['ISO3166-1-Alpha-3']||p.ISO_A3||p.ADM0_A3||p.iso_a3;
+      const item=byCode.get(code);
+      if(item) matched++;
+      return item ? scoreColour(item.score) : '#e2e8f0';
+    })
+    .append('title').text(d => {
+      const p=d.properties||{}, code=p['ISO3166-1-Alpha-3']||p.ISO_A3||p.ADM0_A3||p.iso_a3;
+      const item=byCode.get(code);
+      return item ? `${item.flag} ${item.name} · ${item.score.toFixed(3)}${item.estimated?'*':''}` : (p.name||'Not ranked');
+    });
+  document.getElementById('map-status').textContent=`Map loaded. ${matched} mapped features matched to ranking entries; some territories may not appear separately in the geography source.`;
+  svg.selectAll('.country-shape').on('click', function(event,d) {
+    const p=d.properties||{}, code=p['ISO3166-1-Alpha-3']||p.ISO_A3||p.ADM0_A3||p.iso_a3;
+    const item=byCode.get(code);
+    if(item) {
+      const input=document.getElementById('search'); input.value=item.name; input.dispatchEvent(new Event('input'));
+      document.getElementById('ranking').scrollIntoView({behavior:'smooth'});
+    }
+  });
+})
+.catch(() => { document.getElementById('map-status').textContent='The map could not load. The ranking and methodology remain available below.'; });
+const tbody=document.querySelector('#ranking-table tbody');
+const original=[...tbody.rows];
+function updateTable() {
+  const q=document.getElementById('search').value.trim().toLowerCase();
+  const filtered=original.filter(row=>row.dataset.country.includes(q));
+  filtered.forEach(row=>tbody.appendChild(row));
+  original.forEach(row=>row.hidden=!filtered.includes(row));
+  document.getElementById('result-count').textContent=`Showing ${filtered.length} of 177 entries.`;
+}
+document.getElementById('search').addEventListener('input',updateTable);
+</script>
+</body></html>

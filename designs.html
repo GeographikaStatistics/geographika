@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f0eb">
+<title>Design Archive — Geograθika</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/designs.css">
+</head>
+<body>
+<header class="topbar"><a class="logo" href="index.html">Geogra<span>θ</span>ika<span class="dot">.</span></a><a class="back" href="index.html">← Back to homepage</a></header>
+<main>
+<section class="intro">
+  <div class="eyebrow">VISUAL ARCHIVE <i></i></div>
+  <div class="intro-main"><h1>A collection<br>of <em>perspectives.</em></h1><aside><b>✳</b><p>Statistics, geography and visual ideas — translated into posters.</p><small>A growing collection of finished Geograθika designs.</small></aside></div>
+  <div class="intro-foot"><span>SCROLL TO EXPLORE</span><span>↓</span></div>
+</section>
+<section class="collection">
+  <div class="section-head"><div><label>THE COLLECTION</label><h2>Selected works<span>*</span></h2></div></div>
+  <div class="gallery">
+    <button class="poster tall" data-title="Top 15 countries by life expectancy" data-image="static/images/Top_15_countries_by_life_expectancy.png"><small>01 / HEALTH</small><img src="static/images/Top_15_countries_by_life_expectancy.png" alt="Top 15 countries by life expectancy" loading="lazy"><b>Top 15 countries by life expectancy <i>↗</i></b></button>
+    <button class="poster wide" data-title="Top 15 happiest countries" data-image="static/images/Top_15_happiest_countries.png"><small>02 / WELLBEING</small><img src="static/images/Top_15_happiest_countries.png" alt="Top 15 happiest countries" loading="lazy"><b>Top 15 happiest countries <i>↗</i></b></button>
+    <button class="poster standard" data-title="Top 15 least corrupt countries" data-image="static/images/Top_15_least_corrupt_countries.png"><small>03 / GOVERNANCE</small><img src="static/images/Top_15_least_corrupt_countries.png" alt="Top 15 least corrupt countries" loading="lazy"><b>Top 15 least corrupt countries <i>↗</i></b></button>
+    <button class="poster offset" data-title="Top 15 most democratic countries" data-image="static/images/Top_15_most_democratic_countries.png"><small>04 / DEMOCRACY</small><img src="static/images/Top_15_most_democratic_countries.png" alt="Top 15 most democratic countries" loading="lazy"><b>Top 15 most democratic countries <i>↗</i></b></button>
+    <button class="poster wide low" data-title="Top 15 most developed countries" data-image="static/images/Top_15_most_developed_countries.png"><small>05 / DEVELOPMENT</small><img src="static/images/Top_15_most_developed_countries.png" alt="Top 15 most developed countries" loading="lazy"><b>Top 15 most developed countries <i>↗</i></b></button>
+    <button class="poster tall last" data-title="Top 15 most peaceful countries" data-image="static/images/Top_15_most_peaceful_countries.png"><small>06 / PEACE</small><img src="static/images/Top_15_most_peaceful_countries.png" alt="Top 15 most peaceful countries" loading="lazy"><b>Top 15 most peaceful countries <i>↗</i></b></button>
+  </div>
+  <p class="footnote">* The archive will grow as new designs are completed.</p>
+</section>
+<section class="closing"><span class="theta">θ</span><div><label>END OF THE COLLECTION — FOR NOW</label><h2>More perspectives<br>coming soon.</h2></div><a href="index.html">Return home ↗</a></section>
+</main>
+<footer><span>GEOGRAθIKA</span><span>MADE TO EXPLORE THE WORLD.</span><span>© 2026</span></footer>
+<div class="viewer" id="viewer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Poster preview"><button class="close" aria-label="Close">×</button><div><p id="viewer-title"></p><img id="viewer-image" alt=""></div><small>ESC OR CLICK OUTSIDE TO CLOSE</small></div>
+<script>
+const viewer=document.querySelector("#viewer"), preview=document.querySelector("#viewer-image"), title=document.querySelector("#viewer-title"), close=document.querySelector(".close");
+let lastFocus=null;
+function hideViewer(){viewer.classList.remove("open");viewer.setAttribute("aria-hidden","true");document.body.classList.remove("locked");preview.src="";if(lastFocus)lastFocus.focus();}
+document.querySelectorAll(".poster").forEach(card=>card.addEventListener("click",()=>{lastFocus=card;preview.src=card.dataset.image;preview.alt=card.dataset.title;title.textContent=card.dataset.title;viewer.classList.add("open");viewer.setAttribute("aria-hidden","false");document.body.classList.add("locked");close.focus();}));
+close.addEventListener("click",hideViewer);
+viewer.addEventListener("click",e=>{if(e.target===viewer)hideViewer();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&viewer.classList.contains("open"))hideViewer();});
+</script>
+</body></html>

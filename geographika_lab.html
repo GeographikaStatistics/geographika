@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geographika Lab · Geograθika</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#202238;--muted:#74788d;--paper:#f4f3fa;--line:#e7e5ef;--blue:#5268d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",Arial,sans-serif}
+.shell{width:min(1120px,calc(100% - 40px));margin:0 auto}
+header{padding:30px 0 42px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:64px}
+.brand{font-size:18px;font-weight:800;letter-spacing:-.045em}
+.back{font-size:13px;color:var(--muted);text-decoration:none;border:1px solid #dedce8;border-radius:999px;padding:9px 14px;transition:.2s}
+.back:hover{color:var(--blue);border-color:var(--blue)}
+.eyebrow{font:11px "DM Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+h1{font-size:clamp(48px,8vw,88px);line-height:.92;letter-spacing:-.075em;margin:15px 0 20px}
+h1 span{color:#8d70d5}
+.lede{max-width:620px;color:var(--muted);font-size:16px;line-height:1.75;margin:0}
+main{padding:10px 0 90px}
+.gallery-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:20px;gap:16px}
+h2{font-size:22px;letter-spacing:-.045em;margin:0}
+.count{font:11px "DM Mono",monospace;color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.project{--bg:#dce8ff;--ink:#24417f;--muted-ink:#526b9f;--accent:#5874d7;--line-card:rgba(43,73,137,.19);display:flex;flex-direction:column;min-height:340px;padding:25px;border-radius:23px;text-decoration:none;color:var(--ink);background:var(--bg);position:relative;overflow:hidden;isolation:isolate;transition:transform .22s ease,box-shadow .22s ease}
+.project:hover{transform:translateY(-5px);box-shadow:0 18px 38px rgba(40,35,90,.12)}
+.project:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.project:after{content:"";position:absolute;width:230px;height:230px;border:1px solid var(--line-card);border-radius:50%;right:-78px;top:-92px;z-index:-1;box-shadow:0 0 0 22px rgba(255,255,255,.08),0 0 0 48px rgba(255,255,255,.06)}
+.project.goodlife{--bg:#dce8ff;--ink:#203d82;--muted-ink:#526a9b;--accent:#526bd4;--line-card:rgba(42,72,139,.2)}
+.project-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{font:10px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border:1px solid var(--line-card);border-radius:999px;color:var(--ink)}
+.arrow{font-size:22px;line-height:1;transition:transform .2s}
+.project:hover .arrow{transform:translate(3px,-3px)}
+.project h3{font-size:clamp(29px,4vw,43px);line-height:1;letter-spacing:-.065em;margin:38px 0 13px;max-width:430px}
+.description{font-size:14px;line-height:1.65;color:var(--muted-ink);max-width:430px;margin:0}
+.spoiler{margin-top:auto;padding-top:28px}
+.spoiler-label{font:10px "DM Mono",monospace;letter-spacing:.15em;text-transform:uppercase;opacity:.72;margin-bottom:9px}
+.spoiler-content{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line-card);padding-top:14px}
+.flag{font-size:31px;line-height:1}
+.spoiler-title{font-size:17px;font-weight:800;letter-spacing:-.035em}
+.spoiler-note{font-size:11px;color:var(--muted-ink);margin-top:2px}
+.coming{min-height:340px;border:1.5px dashed #d7d4e4;border-radius:23px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px;color:#9698aa;background:rgba(255,255,255,.35)}
+.coming-mark{font-size:35px;margin-bottom:12px;color:#aaa7bd}
+.coming strong{font-size:16px;color:#777b91}
+.coming p{font-size:12px;line-height:1.6;max-width:220px;margin:7px 0 0}
+footer{padding:0 0 34px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:680px){.shell{width:min(100% - 24px,1120px)}header{padding-top:22px}.topline{margin-bottom:48px}.gallery{grid-template-columns:1fr}.project,.coming{min-height:315px}.gallery-head{align-items:center}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="shell">
+  <div class="topline">
+    <div class="brand">Geograθika</div>
+    <a class="back" href="index.html">← Geograθika homepage</a>
+  </div>
+  <div class="eyebrow">A space for experiments</div>
+  <h1>Geographika <span>Lab.</span></h1>
+  <p class="lede">A collection of experimental indexes, data projects and curious ideas. Some are polished, some are still evolving — all are works in progress in one way or another.</p>
+</header>
+<main class="shell">
+  <div class="gallery-head">
+    <h2>Explore the projects</h2>
+    <span class="count">01 PROJECT</span>
+  </div>
+  <div class="gallery">
+    <a class="project goodlife" href="Geografika_Good_Life_Index_beta.html" aria-label="Open Geograθika Good Life Index beta">
+      <div class="project-top"><span class="tag">Index β · Experimental</span><span class="arrow" aria-hidden="true">↗</span></div>
+      <h3>Geograθika Good Life Index β</h3>
+      <p class="description">An experimental quality-of-life index combining seven dimensions — from governance and healthcare to wealth, safety and air quality.</p>
+      <div class="spoiler">
+        <div class="spoiler-label">A little spoiler</div>
+        <div class="spoiler-content">
+          <span class="flag">🇳🇴</span>
+          <div><div class="spoiler-title">Norway takes the lead.</div><div class="spoiler-note">The current top 15 has a distinctly Nordic flavour.</div></div>
+        </div>
+      </div>
+    </a>
+    <div class="coming" aria-label="More experimental projects coming later">
+      <div class="coming-mark">✳</div>
+      <strong>More experiments soon</strong>
+      <p>New indexes, visualisations and ideas will find their place here.</p>
+    </div>
+  </div>
+</main>
+<footer class="shell">© 2026 Geograθika · Geographika Lab</footer>
+</body>
+</html>
